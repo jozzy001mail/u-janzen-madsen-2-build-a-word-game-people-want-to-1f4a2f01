@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDFALL — the word game where words rain down</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">🌧️ WORDFALL</div>
+    <div class="top-actions">
+      <button id="mute-btn" class="mini-btn" type="button">🔊 Sound on</button>
+      <button id="howto-btn" class="mini-btn" type="button">❓ How to play</button>
+    </div>
+  </header>
+
+  <!-- Title / how-to screen: rules, controls and the twist, on screen. -->
+  <section id="screen-title" class="screen">
+    <h1>🌧️ WORDFALL</h1>
+    <p class="tagline">The word game where <strong>words rain down</strong>.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Trace a word</strong> on the letter grid — drag across touching letters (any direction), 3+ letters.</li>
+        <li><strong>Lift to score.</strong> A real word pops its tiles, and fresh letters <strong>rain down</strong> from the top to refill the board.</li>
+        <li><strong>Chain words fast</strong> — a word within 8 seconds of the last one raises your <strong>combo</strong>: x2, x3, up to x4 points.</li>
+        <li><strong>Beat 600 points in 3 minutes.</strong> 300 ★, 600 ★★, 1000 ★★★. Rare letters (J, Q, X, Z) pay big.</li>
+      </ol>
+      <h2>Controls</h2>
+      <ul>
+        <li>🖱️ <strong>Mouse / touch:</strong> drag across letters, lift to play the word.</li>
+        <li>⌨️ <strong>Keyboard:</strong> type a word, <strong>Enter</strong> to play it (the game finds its path), <strong>Backspace</strong> to fix it, <strong>Esc</strong> to cancel.</li>
+        <li>💡 <strong>Hint</strong> shows a word hiding on the board (3 per round). 🔀 <strong>Shuffle</strong> re-deals the letters (3 per round).</li>
+      </ul>
+      <p class="twist"><strong>The twist:</strong> the board never sits still. Every word you score reshapes it — letters fall, new ones rain in, and the next word is never the one you planned. Fast eyes beat a big vocabulary.</p>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">▶ Start playing</button>
+    <p class="center small">3 minutes · target 600 points · no install, no network</p>
+  </section>
+
+  <!-- Play screen: HUD, word preview, grid, found words. -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-box"><div class="label">Score</div><div class="value" id="score">0</div></div>
+      <div class="hud-box"><div class="label">Time</div><div class="value" id="timer">3:00</div></div>
+      <div class="hud-box target-box">
+        <div class="label" id="target-label">0 / 600 target</div>
+        <div class="target-bar"><div id="target-fill"></div></div>
+      </div>
+    </div>
+    <div class="combo-row">
+      <span class="combo-text" id="combo"></span>
+      <div class="combo-bar"><div id="combo-fill"></div></div>
+    </div>
+    <div id="preview" class="preview idle">Trace letters to spell a word…</div>
+    <div class="play-layout">
+      <div>
+        <div id="board-wrap"><div id="grid"></div></div>
+        <div class="action-row">
+          <button id="hint-btn" class="action-btn" type="button">💡 Hint (3)</button>
+          <button id="shuffle-btn" class="action-btn" type="button">🔀 Shuffle (3)</button>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <h3>📝 Words found</h3>
+        <ul id="found-list"></ul>
+        <p class="tip">Tip: long words pay a length bonus, and rare letters (J, Q, X, Z) are worth 8–10 points each. Keep the combo alive — a word every 8 seconds doubles, triples, then quadruples your points.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Game-over screen: results and stars. -->
+  <section id="screen-over" class="screen hidden">
+    <h2 id="end-title">⏰ Time’s up!</h2>
+    <p id="end-line"></p>
+    <div id="stars">☆☆☆</div>
+    <div class="end-stats">
+      <div class="stat"><div class="label">Score</div><div class="value" id="final-score">0</div></div>
+      <div class="stat"><div class="label">Words</div><div class="value" id="final-words">0</div></div>
+      <div class="stat"><div class="label">Best combo</div><div class="value" id="final-combo">x1</div></div>
+      <div class="stat"><div class="label">Best word</div><div class="value" id="final-best">—</div></div>
+      <div class="stat"><div class="label">Longest word</div><div class="value" id="final-longest">—</div></div>
+      <div class="stat"><div class="label">Target</div><div class="value">600</div></div>
+    </div>
+    <button id="again-btn" class="big-btn" type="button">↻ Play again</button>
+    <p class="center"><button id="back-btn" class="mini-btn" type="button">← Back to the board</button></p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
